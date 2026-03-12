@@ -1,0 +1,42 @@
+{
+  "claim_processing": {
+
+    "states": [
+      "SUBMITTED",
+      "VALIDATED",
+      "FRAUD_CHECK",
+      "RULE_EVALUATION",
+      "APPROVED",
+      "REJECTED",
+      "MANUAL_REVIEW"
+    ],
+
+    "transitions": {
+      "SUBMITTED": "VALIDATED",
+      "VALIDATED": "FRAUD_CHECK",
+      "FRAUD_CHECK": "RULE_EVALUATION"
+    },
+
+    "rules": [
+
+      {
+        "name": "small_claim",
+        "condition": "claim_amount < 10000",
+        "decision": "APPROVED"
+      },
+
+      {
+        "name": "medium_claim",
+        "condition": "claim_amount < 50000",
+        "decision": "MANUAL_REVIEW"
+      },
+
+      {
+        "name": "large_claim",
+        "condition": "claim_amount >= 50000",
+        "decision": "REJECTED"
+      }
+
+    ]
+  }
+}
